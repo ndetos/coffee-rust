@@ -174,28 +174,38 @@
     <!-- Demo CTA Section -->
 <section id="demo-link" class="section demo-cta">
     <div class="container">
-        <div class="demo-cta-content">
+        <div class="demo-cta-content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
             <div class="demo-cta-text">
                 <span class="section-tag" style="color: #fff; background: rgba(255,255,255,0.2);">Experience It Live</span>
                 <h2>See the AI Model in Action</h2>
-                <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto 24px;">
+                <p style="font-size: 1.1rem;">
                     Enter your farm's conditions and get an instant, AI-powered risk assessment.
                 </p>
-                <div class="cta-features" style="display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; flex-wrap: wrap;">
-                    <span style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.9);">
-                        <i class="fas fa-sliders-h" style="font-size: 1.2rem;"></i> Adjust Conditions
+                <div style="display: flex; gap: 20px; margin: 20px 0; flex-wrap: wrap;">
+                    <span style="display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.85);">
+                        <i class="fas fa-check-circle" style="color: #2ECC71;"></i> 77.6% Accurate
                     </span>
-                    <span style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.9);">
-                        <i class="fas fa-brain" style="font-size: 1.2rem;"></i> AI Analyzes
+                    <span style="display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.85);">
+                        <i class="fas fa-check-circle" style="color: #2ECC71;"></i> 7-Day Forecast
                     </span>
-                    <span style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.9);">
-                        <i class="fas fa-chart-line" style="font-size: 1.2rem;"></i> Get Results
+                    <span style="display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,0.85);">
+                        <i class="fas fa-check-circle" style="color: #2ECC71;"></i> Free to Use
                     </span>
                 </div>
                 <a href="demo.html" class="btn btn-white btn-large" id="demo-cta-btn">
                     <i class="fas fa-arrow-right"></i>
                     Launch Interactive Demo
                 </a>
+            </div>
+            <div style="background: rgba(255,255,255,0.1); border-radius: 12px; padding: 30px; text-align: center; border: 2px dashed rgba(255,255,255,0.2);">
+                <div style="font-size: 3rem; margin-bottom: 10px;">🌱</div>
+                <div style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 12px;">See your risk level</div>
+                <!-- Mini Gauge -->
+                <div style="width: 120px; height: 120px; margin: 0 auto; position: relative;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(#E74C3C 0% 60%, rgba(255,255,255,0.2) 60% 100%);"></div>
+                    <div style="position: absolute; top: 15px; left: 15px; right: 15px; bottom: 15px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.4rem;">60%</div>
+                </div>
+                <div style="color: #E74C3C; font-weight: 600; margin-top: 8px;">MEDIUM RISK</div>
             </div>
         </div>
     </div>

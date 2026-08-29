@@ -58,6 +58,10 @@ coffee-rust-ai-showcase/
 | F1-Score | 0.721 | 0.687 |
 | AUC-ROC | 0.867 | 0.849 |
 
+![Coffee Rust Model Results](assets/coffee_rust_model_results.png)
+
+*Figure 1: ROC curves, confusion matrix, and feature importance for all models.*
+
 ## 🎯 How to Use the Demo
 
 1. **Adjust Farm Conditions** - Use the sliders to match your farm's conditions

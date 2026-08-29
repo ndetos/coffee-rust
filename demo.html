@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Demo - Coffee Rust AI Predictor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/demo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-seedling"></i>
+                <span>Coffee Rust AI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="demo.html" class="active">Live Demo</a></li>
+                <li><a href="docs.html">Documentation</a></li>
+                <li><a href="partners.html">Partners</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="index.html" class="btn btn-primary">Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section demo-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Interactive Demo</span>
+                <h1>🌱 Coffee Rust Predictor</h1>
+                <p class="section-subtitle">
+                    Based on the actual AI model from our research.
+                    <br>Adjust the inputs below, then click <strong>"Predict Risk"</strong> to see the model's analysis.
+                </p>
+            </div>
+
+            <!-- Workflow Steps Indicator -->
+            <div class="workflow-steps">
+                <div class="workflow-step active">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Adjust Conditions</span>
+                    <i class="fas fa-arrow-right step-arrow"></i>
+                </div>
+                <div class="workflow-step">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Click Predict</span>
+                    <i class="fas fa-arrow-right step-arrow"></i>
+                </div>
+                <div class="workflow-step">
+                    <span class="step-number">3</span>
+                    <span class="step-label">View Results</span>
+                </div>
+            </div>
+
+            <div class="demo-container">
+                <!-- Input Panel -->
+                <div class="demo-panel input-panel">
+                    <div class="panel-header">
+                        <h3>📊 Farm Conditions</h3>
+                        <span class="panel-badge active">Step 1</span>
+                    </div>
+                    <p class="panel-subtitle">
+                        <i class="fas fa-sliders-h"></i>
+                        Adjust the sliders to match your farm conditions
+                    </p>
+
+                    <div class="input-group">
+                        <label for="humidity">Daily Relative Humidity (%)</label>
+                        <div class="input-slider">
+                            <input type="range" id="humidity" min="40" max="100" value="82" step="1">
+                            <span class="input-value" id="humidity-value">82%</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="temperature">Daily Temperature (°C)</label>
+                        <div class="input-slider">
+                            <input type="range" id="temperature" min="10" max="30" value="19" step="0.5">
+                            <span class="input-value" id="temperature-value">19°C</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="leaf-wetness">Leaf Wetness (hours/day)</label>
+                        <div class="input-slider">
+                            <input type="range" id="leaf-wetness" min="0" max="24" value="14" step="0.5">
+                            <span class="input-value" id="leaf-wetness-value">14 hrs</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rainfall">Precipitation (mm/day)</label>
+                        <div class="input-slider">
+                            <input type="range" id="rainfall" min="0" max="20" value="2.5" step="0.5">
+                            <span class="input-value" id="rainfall-value">2.5 mm</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="elevation">Elevation (m)</label>
+                        <div class="input-slider">
+                            <input type="range" id="elevation" min="800" max="2500" value="1748" step="10">
+                            <span class="input-value" id="elevation-value">1748 m</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="plant-age">Plant Age (years)</label>
+                        <div class="input-slider">
+                            <input type="range" id="plant-age" min="1" max="30" value="10" step="1">
+                            <span class="input-value" id="plant-age-value">10 years</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fungicide">Fungicide Used This Season</label>
+                        <div class="input-toggle">
+                            <button class="toggle-btn active" data-value="0">No</button>
+                            <button class="toggle-btn" data-value="1">Yes</button>
+                        </div>
+                    </div>
+
+                    <button id="predict-btn" class="btn btn-primary btn-full">
+                        <i class="fas fa-brain"></i>
+                        🚀 Predict Risk
+                    </button>
+                    <p class="btn-hint">
+                        <i class="fas fa-info-circle"></i>
+                        Click to run the AI model on your farm conditions
+                    </p>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="demo-panel output-panel">
+                    <div class="panel-header">
+                        <h3>📈 Prediction Results</h3>
+                        <span class="panel-badge" id="status-badge">Step 2 → Step 3</span>
+                    </div>
+                    <p class="panel-subtitle" id="status-message">
+                        <i class="fas fa-clock"></i>
+                        Adjust inputs and click "Predict Risk" to see results
+                    </p>
+
+                    <div class="risk-display">
+                        <div class="gauge-container">
+                            <div class="gauge-circle">
+                                <div class="gauge-progress" id="gauge-progress"></div>
+                                <div class="gauge-center">
+                                    <span class="gauge-value" id="risk-percentage">--%</span>
+                                </div>
+                            </div>
+                            <div class="risk-label" id="risk-label">WAITING FOR INPUT</div>
+                        </div>
+                    </div>
+
+                    <div class="prediction-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Prediction</span>
+                            <span class="detail-value" id="prediction-result">—</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Confidence</span>
+                            <span class="detail-value" id="confidence-result">—</span>
+                        </div>
+                    </div>
+
+                    <div class="recommendations" id="recommendations">
+                        <h4>💡 Recommendations</h4>
+                        <ul id="recommendation-list">
+                            <li style="color: var(--text-light); font-style: italic;">
+                                Adjust your farm conditions and click "Predict Risk" to get personalized recommendations
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-importance">
+                        <h4>📊 Key Risk Factors</h4>
+                        <div class="feature-bars">
+                            <div class="feature-bar">
+                                <span>Leaf Wetness</span>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div class="feature-bar">
+                                <span>Humidity</span>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div class="feature-bar">
+                                <span>Risk Score</span>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div class="feature-bar">
+                                <span>Elevation Effect</span>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div class="feature-bar">
+                                <span>Temperature Effect</span>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <i class="fas fa-seedling"></i>
+                    <span>Coffee Rust AI</span>
+                    <p>AI-Powered Early Warning for Coffee Farmers</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="demo.html">Live Demo</a></li>
+                        <li><a href="docs.html">Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>For Partners</h4>
+                    <ul>
+                        <li><a href="partners.html">Become a Partner</a></li>
+                        <li><a href="partners.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> john.wandeto@dkut.ac.ke</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Dedan Kimathi University, Kenya</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Coffee Rust AI. Built with ❤️ for African farmers.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/model_data.js"></script>
+    <script src="js/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+/* demo.css - Interactive Demo Styles - WITH WORKFLOW STEPS */
+
+.demo-section {
+    padding-top: 100px;
+}
+
+/* ============================================================
+   WORKFLOW STEPS INDICATOR
+   ============================================================ */
+
+.workflow-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 20px 0 40px 0;
+    padding: 16px 24px;
+    background: var(--gray);
+    border-radius: 12px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.workflow-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.workflow-step.active {
+    opacity: 1;
+}
+
+.workflow-step.done {
+    opacity: 0.8;
+}
+
+.workflow-step.done .step-number {
+    background: #2ECC71;
+    color: white;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #bdc3c7;
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    transition: background 0.3s ease;
+}
+
+.workflow-step.active .step-number {
+    background: var(--primary);
+}
+
+.step-label {
+    font-weight: 500;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.step-arrow {
+    color: #bdc3c7;
+    margin: 0 12px;
+    font-size: 0.8rem;
+}
+
+.workflow-step.active .step-arrow {
+    color: var(--primary);
+}
+
+/* ============================================================
+   PANEL HEADERS
+   ============================================================ */
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.panel-header h3 {
+    margin-bottom: 0;
+}
+
+.panel-badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--gray);
+    color: var(--text-light);
+}
+
+.panel-badge.active {
+    background: var(--primary);
+    color: white;
+}
+
+.panel-badge.done {
+    background: #2ECC71;
+    color: white;
+}
+
+/* ============================================================
+   DEMO CONTAINER
+   ============================================================ */
+
+.demo-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.demo-panel {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.demo-panel h3 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+.panel-subtitle {
+    color: var(--text-light);
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.panel-subtitle i {
+    opacity: 0.6;
+}
+
+/* ============================================================
+   INPUTS
+   ============================================================ */
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 500;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+
+.input-slider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.input-slider input[type="range"] {
+    flex: 1;
+    height: 6px;
+    background: #ecf0f1;
+    border-radius: 3px;
+    appearance: none;
+    outline: none;
+}
+
+.input-slider input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--primary);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.input-slider input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: var(--primary);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+.input-value {
+    min-width: 60px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.input-toggle {
+    display: flex;
+    gap: 8px;
+}
+
+.toggle-btn {
+    padding: 6px 16px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.toggle-btn.active {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+/* ============================================================
+   PREDICT BUTTON - CLEAR CALL TO ACTION
+   ============================================================ */
+
+.btn-full {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.15rem;
+    margin-top: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-full:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn-full:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(44, 62, 80, 0.25);
+}
+
+.btn-hint {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-top: 8px;
+    opacity: 0.7;
+}
+
+.btn-hint i {
+    margin-right: 4px;
+}
+
+/* ============================================================
+   GAUGE
+   ============================================================ */
+
+.risk-display {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.gauge-container {
+    text-align: center;
+}
+
+.gauge-circle {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto;
+}
+
+.gauge-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: conic-gradient(#bdc3c7 0% 50%, #ecf0f1 50% 100%);
+    transition: background 0.8s ease;
+}
+
+.gauge-center {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.gauge-value {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.risk-label {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-top: 8px;
+    transition: color 0.5s ease;
+    color: #95a5a6;
+}
+
+/* ============================================================
+   PREDICTION DETAILS
+   ============================================================ */
+
+.prediction-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.detail-item {
+    background: var(--gray);
+    padding: 10px 14px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.detail-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    display: block;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: 2px;
+    transition: color 0.5s ease;
+    color: #95a5a6;
+}
+
+/* ============================================================
+   RECOMMENDATIONS
+   ============================================================ */
+
+.recommendations {
+    background: var(--gray);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    min-height: 100px;
+}
+
+.recommendations h4 {
+    margin-bottom: 8px;
+}
+
+.recommendations ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.recommendations li {
+    padding: 4px 0;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+.recommendations li:last-child {
+    border-bottom: none;
+}
+
+/* ============================================================
+   FEATURE BARS
+   ============================================================ */
+
+.feature-importance h4 {
+    margin-bottom: 12px;
+}
+
+.feature-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.feature-bar {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.feature-bar span {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.bar-track {
+    height: 6px;
+    background: #ecf0f1;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.8s ease, background 0.5s ease;
+    width: 0%;
+    background: #bdc3c7;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 992px) {
+    .demo-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .workflow-steps {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 16px;
+    }
+    
+    .step-arrow {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .feature-bar {
+        grid-template-columns: 80px 1fr;
+    }
+    
+    .gauge-circle {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .gauge-center {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+    }
+    
+    .gauge-value {
+        font-size: 1.8rem;
+    }
+    
+    .workflow-step .step-label {
+        font-size: 0.75rem;
+    }
+    
+    .workflow-step .step-number {
+        width: 24px;
+        height: 24px;
+        font-size: 0.75rem;
+    }
+}

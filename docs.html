@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Coffee Rust AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-seedling"></i>
+                <span>Coffee Rust AI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="demo.html">Live Demo</a></li>
+                <li><a href="docs.html" class="active">Documentation</a></li>
+                <li><a href="partners.html">Partners</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="demo.html" class="btn btn-primary">Try Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section" style="padding-top: 100px;">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Technical Documentation</span>
+                <h1>📚 Model Documentation</h1>
+                <p class="section-subtitle">
+                    Complete technical details of the Coffee Leaf Rust prediction model.
+                </p>
+            </div>
+
+            <div class="docs-content">
+                <!-- Overview -->
+                <div class="docs-section">
+                    <h2>📋 Model Overview</h2>
+                    <div class="docs-grid">
+                        <div class="docs-card">
+                            <h4>Model Type</h4>
+                            <p>Logistic Regression</p>
+                        </div>
+                        <div class="docs-card">
+                            <h4>Accuracy</h4>
+                            <p>77.6%</p>
+                        </div>
+                        <div class="docs-card">
+                            <h4>AUC-ROC</h4>
+                            <p>0.867</p>
+                        </div>
+                        <div class="docs-card">
+                            <h4>Training Samples</h4>
+                            <p>9,850</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance -->
+                <div class="docs-section">
+                    <h2>📊 Performance Metrics</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Overall</th>
+                                    <th>Nyeri</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Accuracy</td>
+                                    <td>77.6%</td>
+                                    <td>74.6%</td>
+                                </tr>
+                                <tr>
+                                    <td>Precision</td>
+                                    <td>65.7%</td>
+                                    <td>60.5%</td>
+                                </tr>
+                                <tr>
+                                    <td>Recall</td>
+                                    <td>79.9%</td>
+                                    <td>69.0%</td>
+                                </tr>
+                                <tr>
+                                    <td>F1-Score</td>
+                                    <td>0.721</td>
+                                    <td>0.687</td>
+                                </tr>
+                                <tr>
+                                    <td>AUC-ROC</td>
+                                    <td>0.867</td>
+                                    <td>0.849</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="docs-section">
+                    <h2>📌 Key Features</h2>
+                    <div class="features-grid">
+                        <div class="feature-doc">
+                            <span class="feature-name">Leaf_Wetness_hours_day</span>
+                            <span class="feature-importance">94%</span>
+                            <p>Hours of leaf wetness per day. Higher values increase rust risk.</p>
+                        </div>
+                        <div class="feature-doc">
+                            <span class="feature-name">Daily_Relative_Humidity_pct</span>
+                            <span class="feature-importance">81%</span>
+                            <p>Average daily humidity. Higher humidity promotes fungal growth.</p>
+                        </div>
+                        <div class="feature-doc">
+                            <span class="feature-name">Risk_Score</span>
+                            <span class="feature-importance">62%</span>
+                            <p>Composite risk indicator combining multiple factors.</p>
+                        </div>
+                        <div class="feature-doc">
+                            <span class="feature-name">Elevation_x_Humidity</span>
+                            <span class="feature-importance">58%</span>
+                            <p>Interaction between elevation and humidity. Captures microclimate effects.</p>
+                        </div>
+                        <div class="feature-doc">
+                            <span class="feature-name">Rust_Friendly</span>
+                            <span class="feature-importance">52%</span>
+                            <p>Binary indicator of optimal conditions (15-25°C, >75% humidity).</p>
+                        </div>
+                        <div class="feature-doc">
+                            <span class="feature-name">Precip_x_LeafWetness</span>
+                            <span class="feature-importance">47%</span>
+                            <p>Interaction between rainfall and leaf wetness. Combined moisture effect.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How It Works -->
+                <div class="docs-section">
+                    <h2>⚙️ How It Works</h2>
+                    <div class="workflow">
+                        <div class="workflow-step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <h4>Data Collection</h4>
+                                <p>Weather data (humidity, temperature, rainfall) is collected automatically from weather stations or satellite sources.</p>
+                            </div>
+                        </div>
+                        <div class="workflow-step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <h4>Feature Engineering</h4>
+                                <p>Derived features like leaf wetness, risk score, and interaction terms are calculated from raw weather data.</p>
+                            </div>
+                        </div>
+                        <div class="workflow-step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <h4>Prediction</h4>
+                                <p>The Logistic Regression model processes the features and outputs a probability of rust incidence.</p>
+                            </div>
+                        </div>
+                        <div class="workflow-step">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <h4>Alert</h4>
+                                <p>Risk levels are classified as LOW, MEDIUM, or HIGH, and alerts are sent to farmers via SMS or WhatsApp.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Justification -->
+                <div class="docs-section">
+                    <h2>🤖 AI vs Non-AI Comparison</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Approach</th>
+                                    <th>Accuracy</th>
+                                    <th>F1-Score</th>
+                                    <th>Improvement</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Best Rule (Leaf Wetness > 12h)</td>
+                                    <td>68.6%</td>
+                                    <td>0.612</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Logistic Regression (AI)</strong></td>
+                                    <td><strong>77.6%</strong></td>
+                                    <td><strong>0.721</strong></td>
+                                    <td><strong>+13.2% / +17.8%</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Download -->
+                <div class="docs-section" style="text-align: center;">
+                    <h2>📥 Download</h2>
+                    <p>Access the full model and data for research or deployment.</p>
+                    <div class="download-buttons">
+                        <a href="assets/model.pkl" class="btn btn-primary">
+                            <i class="fas fa-download"></i>
+                            Download Model
+                        </a>
+                        <a href="assets/Coffee_rust.csv" class="btn btn-outline">
+                            <i class="fas fa-download"></i>
+                            Download Sample Data
+                        </a>
+                        <a href="#" class="btn btn-outline">
+                            <i class="fab fa-github"></i>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <i class="fas fa-seedling"></i>
+                    <span>Coffee Rust AI</span>
+                    <p>AI-Powered Early Warning for Coffee Farmers</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="demo.html">Live Demo</a></li>
+                        <li><a href="docs.html">Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>For Partners</h4>
+                    <ul>
+                        <li><a href="partners.html">Become a Partner</a></li>
+                        <li><a href="partners.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> john.wandeto@dkut.ac.ke</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Dedan Kimathi University, Kenya</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Coffee Rust AI. Built with ❤️ for African farmers.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

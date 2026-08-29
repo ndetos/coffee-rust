@@ -1,0 +1,29 @@
+# _config.yml - GitHub Pages configuration
+title: Coffee Rust AI - Early Warning System
+description: AI-Powered Early Warning for Coffee Leaf Rust in Nyeri County, Kenya
+url: https://yourusername.github.io
+baseurl: /coffee-rust-ai-showcase
+
+# Theme settings
+theme: jekyll-theme-primer
+
+# Navigation
+navigation:
+  - title: Home
+    url: /
+  - title: Live Demo
+    url: /demo.html
+  - title: Documentation
+    url: /docs.html
+  - title: Partners
+    url: /partners.html
+
+# Social links
+social:
+  github: yourusername
+  twitter: yourhandle
+  linkedin: yourprofile
+
+# Footer
+footer:
+  copyright: "&copy; 2026 Coffee Rust AI. Built with ❤️ for African farmers."

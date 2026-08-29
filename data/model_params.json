@@ -1,0 +1,69 @@
+{
+  "model_info": {
+    "name": "Coffee Leaf Rust Predictor",
+    "type": "Logistic Regression",
+    "accuracy": 0.776,
+    "auc_roc": 0.867,
+    "f1_score": 0.721,
+    "nyeri_accuracy": 0.746,
+    "nyeri_samples": 362,
+    "total_samples": 9850,
+    "features": 15,
+    "counties": ["Nyeri", "Kiambu", "Murang'a", "Kirinyaga", "Bungoma", "Kericho"],
+    "training_date": "2026-08-27"
+  },
+  "coefficients": {
+    "Leaf_Wetness_hours_day": 0.935,
+    "Elevation_x_Humidity": 0.810,
+    "Precipitation_mm_day": 0.567,
+    "RH_x_Temp": 0.402,
+    "Daily_Relative_Humidity_pct": 0.332,
+    "Elevation_m": -0.741,
+    "Daily_Temperature_C": -0.659,
+    "Distance_to_nearest_infected_farm_m": -0.647,
+    "Fungicide_use": -0.235,
+    "Nyeri_x_Temp": -0.186,
+    "Plant_age_years": 0.105,
+    "Shade_pct": 0.087,
+    "Past_outbreak_history": 0.097,
+    "Lagged_incidence_prev_week": 0.147,
+    "Coffee_variety_encoded": 0.064
+  },
+  "feature_importance": {
+    "Leaf_Wetness_hours_day": 94,
+    "Daily_Relative_Humidity_pct": 81,
+    "Risk_Score": 62,
+    "Elevation_x_Humidity": 58,
+    "Rust_Friendly": 52,
+    "Precip_x_LeafWetness": 47,
+    "RH_x_Temp": 43,
+    "MtKenya_Risk": 38,
+    "Nyeri_x_LeafWetness": 35,
+    "Lagged_Risk": 28
+  },
+  "risk_thresholds": {
+    "low": 0.3,
+    "medium": 0.6,
+    "high": 1.0
+  },
+  "recommendations": {
+    "LOW": [
+      "Continue normal crop monitoring",
+      "Maintain regular farming practices",
+      "Check again in 7 days"
+    ],
+    "MEDIUM": [
+      "Monitor crop health daily",
+      "Prepare fungicide for potential application",
+      "Check weather forecast for favorable rust conditions",
+      "Consider applying preventative treatment"
+    ],
+    "HIGH": [
+      "⚠️ Apply fungicide TODAY",
+      "Monitor for early signs of rust",
+      "Remove infected leaves if spotted",
+      "Check again in 3 days",
+      "Consider consulting agricultural extension officer"
+    ]
+  }
+}

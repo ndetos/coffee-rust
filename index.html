@@ -13,24 +13,27 @@
 <body>
     <!-- Navigation -->
     <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <i class="fas fa-seedling"></i>
-                <span>Coffee Rust AI</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#problem">Problem</a></li>
-                <li><a href="#solution">Solution</a></li>
-                <li><a href="#demo-link">Live Demo</a></li>
-                <li><a href="#partners">Partners</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="nav-cta">
-                <a href="demo.html" class="btn btn-primary">Try Demo</a>
-            </div>
+    <div class="container">
+        <div class="nav-brand">
+            <i class="fas fa-seedling"></i>
+            <span>Coffee Rust AI</span>
         </div>
-    </nav>
+        <div class="nav-toggle" id="nav-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#demo-link">Live Demo</a></li>
+            <li><a href="#partners">Partners</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="demo.html" class="btn btn-primary">Try Demo</a>
+        </div>
+    </div>
+</nav>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
@@ -170,28 +173,22 @@
 
     <!-- Demo CTA Section -->
     <section id="demo-link" class="section demo-cta">
-        <div class="container">
-            <div class="demo-cta-content">
-                <div class="demo-cta-text">
-                    <span class="section-tag" style="color: #fff;">Experience It Live</span>
-                    <h2>Try the AI Predictor</h2>
-                    <p>
-                        Adjust the inputs below to see how the model predicts rust risk in real-time.
-                    </p>
-                    <a href="demo.html" class="btn btn-white btn-large" id="demo-cta-btn">
-                        <i class="fas fa-arrow-right"></i>
-                        Launch Interactive Demo
-                    </a>
-                </div>
-                <div class="demo-cta-preview">
-                    <div style="padding: 20px; text-align: center;">
-                        <i class="fas fa-robot" style="font-size: 4rem; opacity: 0.5;"></i>
-                        <p style="margin-top: 10px; opacity: 0.7;">Interactive Demo Preview</p>
-                    </div>
-                </div>
+    <div class="container">
+        <div class="demo-cta-content" style="text-align: center;">
+            <div class="demo-cta-text">
+                <span class="section-tag" style="color: #fff; background: rgba(255,255,255,0.2);">Experience It Live</span>
+                <h2>See the AI Model in Action</h2>
+                <p style="max-width: 600px; margin: 0 auto 30px;">
+                    Test the Coffee Rust predictor with your own farm conditions using our interactive demo.
+                </p>
+                <a href="demo.html" class="btn btn-white btn-large" id="demo-cta-btn">
+                    <i class="fas fa-arrow-right"></i>
+                    Launch Interactive Demo
+                </a>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
     <!-- Partners Section -->
     <section id="partners" class="section partners">

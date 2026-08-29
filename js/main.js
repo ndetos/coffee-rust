@@ -45,6 +45,21 @@ document.addEventListener('DOMContentLoaded', function() {
     // 3. MOBILE MENU TOGGLE (if you add one)
     // ============================================================
     // Add mobile menu functionality if needed
+    // Mobile Menu Toggle
+const navToggle = document.getElementById('nav-toggle');
+const navMenu = document.getElementById('nav-menu');
+
+if (navToggle && navMenu) {
+    navToggle.addEventListener('click', function() {
+        navMenu.classList.toggle('active');
+    });
+    
+    // Close menu when a link is clicked
+    navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+        });
+    });
     console.log('🌱 Coffee Rust AI Showcase loaded!');
 });
 
